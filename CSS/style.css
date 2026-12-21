@@ -1,0 +1,227 @@
+:root {
+    --fondo: #f1f5f9;
+    --texto: #1e293b;
+    --texto-suave: #64748b;
+    --lateral: #0f172a;
+    --primario: #2563eb;
+    --acento: #f59e0b;
+    --blanco: #ffffff;
+    --borde: #e2e8f0;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* Dos columnas. La lateral pegada y otra flexible */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6;
+    background-color: var(--fondo);
+    color: var(--texto);
+}
+
+/* Aside pegado y sus clases */
+
+/* foto del autor*/
+
+img {
+    border-radius: 20px;
+}
+
+.lateral {
+    background-color: var(--lateral);
+    color: white;
+    padding: 40px 28px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.lateral h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    line-height: 1.2;
+}
+
+.lateral .rol {
+    margin: 8px 0 24px;
+    padding-bottom: 24px;
+    border-bottom: 3px solid var(--acento);
+    color: #cbd5e1;
+}
+
+.lateral h2 {
+    font-size: 18px;
+    letter-spacing: 0.1em;
+    color: #94a3b8;
+    margin-bottom: 8px;
+}
+
+.lateral p {
+    margin: 0 0 12px;
+}
+
+/* COLUMNA DE CONTENIDO */
+.contenido {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-width: 0;
+}
+
+/* Columnas de navegación */
+
+nav {
+    background-color: var(--blanco);
+    border-bottom: 1px solid var(--borde);
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 12px 32px;
+}
+
+nav a {
+    display: block;
+    padding: 8px 14px;
+    color: var(--texto);
+    text-decoration: none;
+    font-weight: bold;
+    border-bottom: 3px solid transparent;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+nav a:hover{
+    border-bottom-color: var(--acento);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.15);
+}
+
+main {
+    padding: 32px;
+}
+
+.card,
+.personales {
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-left: 6px solid var(--acento);
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.card h2,
+.personales h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+}
+
+.perfil {
+    margin-bottom: 24px;
+}
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+/* TARJETAS CLICABLES */
+a.card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border-bottom: 5px solid;
+    
+}
+
+a.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.15);
+    border-bottom-color: var(--acento);
+}
+
+.ver-mas {
+    display: inline-block;
+    margin-top: 12px;
+    font-weight: 700;
+    color: var(--primario);
+    text-decoration: underline;
+}
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 0 0 8px;
+    padding: 0;
+}
+
+.tabs li {
+    background-color: var(--lateral);
+    color: white;
+    padding: 2px 12px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Sección para ABOUT ME */
+
+.personales {
+    display: block;
+    color: inherit;
+    text-align: justify;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border-bottom: 5px solid;
+    
+}
+
+.personales:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.15);
+    border-bottom-color: var(--acento);
+}
+
+.personales img {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    object-position: center 30%;
+    margin-bottom: 12px;
+}
+
+
+footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--texto-suave);
+    border-top: 1px solid var(--borde);
+}
+
+/* MÓVIL: si la pantalla es estrecha, una sola columna */
+@media (max-width: 800px) {
+    body {
+        grid-template-columns: 1fr;
+    }
+
+    .lateral {
+        position: static;
+        height: auto;
+    }
+
+    main {
+        padding: 20px;
+    }
+}
