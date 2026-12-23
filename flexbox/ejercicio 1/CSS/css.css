@@ -1,0 +1,17 @@
+*, *::before, *::after{
+    box-sizing: border-box;
+}
+
+h1 {
+    text-align: center;
+}
+
+body {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+}
+
+footer, header {
+    border: 1px solid black;
+}
